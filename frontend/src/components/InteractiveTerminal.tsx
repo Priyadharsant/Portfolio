@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio';
+import { apiUrl } from '../utils/api';
 import {
   createInitialFs,
   formatPromptPath,
@@ -105,8 +106,7 @@ const InteractiveTerminal = ({ profile, hero }: InteractiveTerminalProps) => {
     setEntries((prev) => [...prev, { prompt: currentPrompt, command: trimmed, lines: [] }]);
     setIsLoading(true);
     try {
-      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      const res = await fetch(`${apiBase}/api/terminal/ai`, {
+      const res = await fetch(apiUrl('/api/terminal/ai'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ command: result.aiQuery || trimmed, cwd }),
