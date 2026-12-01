@@ -1,5 +1,11 @@
 import { useEffect } from 'react';
 
+declare global {
+    interface Window {
+        adsbygoogle: unknown[];
+    }
+}
+
 const Footer = () => {
     useEffect(() => {
         try {
